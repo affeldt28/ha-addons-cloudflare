@@ -6,7 +6,7 @@ COPY --from=cloudflared /usr/local/bin/cloudflared /usr/local/bin/cloudflared
 COPY rootfs /
 RUN chmod 0755 /usr/local/bin/run-cloudflared
 ARG BUILD_ARCH
-ARG BUILD_VERSION=2026.11.2-1
+ARG BUILD_VERSION=2026.11.2-2
 LABEL io.hass.type="addon" \
 	io.hass.name="Cloudflare Tunnel" \
 	io.hass.arch="${BUILD_ARCH}" \

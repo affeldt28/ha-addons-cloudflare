@@ -1,6 +1,6 @@
 ---
 name: Cloudflare Tunnel
-version: 2026.11.2-1
+version: 2026.11.2-2
 slug: cloudflared
 description: Connect Home Assistant through a remotely managed Cloudflare Tunnel.
 url: https://github.com/affeldt28/ha-addons-cloudflare/tree/main/cloudflared
@@ -9,14 +9,13 @@ startup: services
 boot: auto
 stage: experimental
 arch:
-- amd64
-- aarch64
+  - amd64
+  - aarch64
 options:
-  tunnel_token: ''
+  tunnel_token: ""
   log_level: info
   protocol: auto
 schema:
   tunnel_token: password
   log_level: list(debug|info|warn|error|fatal)
   protocol: list(auto|quic|http2)
-

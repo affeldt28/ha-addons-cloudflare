@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.11.2-2
+
+- Backfill changelog.
+- Add automated changelog generation to CI.
+
 ## 2026.11.2-1
 
 - Update cloudflared from 2026.11.0 to 2026.11.2.
