@@ -36,7 +36,9 @@ Once merged, Home Assistant detects the new add-on version during its repository
 
 The **🐙 Pipeline** runs validation and both architecture builds on pull requests and pushes to `main`. After successful CI on `main`, it reads `cloudflared/config.yaml`, creates a matching `<upstream>-<revision>` tag when absent, and calls **📋 Release**. There is no separate publish job: Home Assistant builds this add-on from source.
 
-The release workflow publishes GitHub-generated release notes for the version tag. It does not push commits back to `main`. Maintain `cloudflared/CHANGELOG.md` alongside manual packaging changes; Home Assistant displays that file. GitHub Releases provide the generated notes for automated dependency releases.
+The release workflow publishes GitHub-generated release notes for the version tag. Home Assistant displays `cloudflared/CHANGELOG.md`. Update that file alongside manual packaging changes.
+
+When Renovate opens or updates a PR that changes the add-on version, the changelog workflow commits a release entry to the PR branch and dispatches CI on that commit. It preserves an existing entry for the same version. Dependency updates that leave the add-on version unchanged skip the changelog. The workflow uses the repository's `GITHUB_TOKEN` with write access to contents and Actions.
 
 To retry a failed release, rerun the pipeline or manually dispatch **🐙 Pipeline** on `main`. Validation must pass before tagging and publishing. An existing tag is reused, a missing release is created, and an existing release is left intact. There is no separate manual Release entry point that could bypass validation. Grant the Actions token permission to create tags and releases; no personal token is required.
 
