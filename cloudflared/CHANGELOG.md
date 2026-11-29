@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026.11.2-1
+
+- Update cloudflared from 2026.11.0 to 2026.11.2.
+
+## 2026.11.0-1
+
+- Update cloudflared from 2026.10.7 to 2026.11.0.
+
+## 2026.10.7-1
+
+- Update cloudflared from 2026.10.6 to 2026.10.7.
+- Update the CI validation environment to Python 3.15.
+
 ## 2026.10.6-1
 - Update cloudflared to version 2026.10.6.
 
