@@ -1,4 +1,4 @@
-ARG BUILD_FROM=alpine:3.24
+ARG BUILD_FROM=alpine:3.25
 FROM cloudflare/cloudflared:2026.12.0 AS cloudflared
 FROM ${BUILD_FROM}
 RUN apk add --no-cache ca-certificates jq
@@ -6,7 +6,7 @@ COPY --from=cloudflared /usr/local/bin/cloudflared /usr/local/bin/cloudflared
 COPY rootfs /
 RUN chmod 0755 /usr/local/bin/run-cloudflared
 ARG BUILD_ARCH
-ARG BUILD_VERSION=2026.12.0-1
+ARG BUILD_VERSION=2026.12.0-2
 LABEL io.hass.type="addon" \
 	io.hass.name="Cloudflare Tunnel" \
 	io.hass.arch="${BUILD_ARCH}" \
